@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diya Tantia — Content Writer Intern · WLDD</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Unbounded:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #0A0A0A;
+  --s1:      #111111;
+  --s2:      #181818;
+  --border:  #222222;
+  --border2: #2E2E2E;
+  --lime:    #C6FF00;
+  --hot:     #FF3737;
+  --gold:    #FFB830;
+  --cyan:    #00E5FF;
+  --white:   #ECEAE2;
+  --mid:     #C8C6BE;   /* was #888880 — meaningfully brighter */
+  --muted:   #9A9890;   /* was #444440 — meaningfully brighter */
+  --dim:     #707068;   /* extra level for true secondary text */
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+@media print {
+  body { background:#fff; color:#111; }
+  .ticker { display:none; }
+  aside { background:#f3f3f3 !important; }
+  .hero-left { background:#1a1a1a !important; }
+  .flip-card-inner, .flip-card-front, .flip-card-back { transform:none !important; }
+  .flip-card-back { display:none; }
+  * { animation:none !important; transition:none !important; }
+}
+
+/* ── TICKER ── */
+.ticker {
+  background: var(--lime);
+  color: var(--bg);
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  padding: 7px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.t-track { display:inline-block; animation: roll 24s linear infinite; }
+@keyframes roll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── HERO ── */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-left {
+  background: var(--s1);
+  padding: 64px 52px 56px;
+  border-right: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.hero-left::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; right: -80px;
+  width: 240px; height: 240px;
+  border-radius: 50%;
+  border: 2px solid var(--lime);
+  opacity: .06;
+  box-shadow: 0 0 0 40px rgba(198,255,0,.03), 0 0 0 80px rgba(198,255,0,.02);
+}
+
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--lime);
+  color: var(--lime);
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 5px 13px;
+  margin-bottom: 32px;
+  animation: fadeIn .5s both;
+}
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.role-badge span { opacity:.5; }
+
+h1 {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 900;
+  font-size: clamp(46px, 7vw, 96px);
+  line-height: .87;
+  letter-spacing: -2px;
+  animation: up .75s cubic-bezier(.16,1,.3,1) both;
+}
+h1 em { display:block; font-style:normal; color: var(--lime); }
+@keyframes up {
+  from{opacity:0;transform:translateY(36px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.hero-desc {
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--mid);
+  max-width: 460px;
+  line-height: 1.85;
+  animation: up .75s .1s cubic-bezier(.16,1,.3,1) both;
+}
+.hero-desc strong { color: var(--white); font-weight:500; }
+
+.fleabag-aside {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  animation: up .75s .15s cubic-bezier(.16,1,.3,1) both;
+}
+.fleabag-aside::before { content: '('; }
+.fleabag-aside::after  { content: ')'; }
+
+.contacts {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  animation: up .75s .2s cubic-bezier(.16,1,.3,1) both;
+}
+.ctag {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  border: 1px solid var(--border2);
+  padding: 5px 12px;
+  transition: border-color .2s, color .2s;
+}
+.ctag:hover { border-color:var(--lime); color:var(--lime); }
+
+.hero-right {
+  padding: 64px 40px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: up .75s .1s cubic-bezier(.16,1,.3,1) both;
+}
+
+.hr-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--lime);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.who-text {
+  font-size: 13.5px;
+  color: var(--mid);
+  line-height: 1.85;
+  margin-bottom: 32px;
+}
+.who-text strong { color:var(--white); font-weight:500; }
+
+.popculture {
+  border: 1px solid var(--border2);
+  padding: 18px;
+  background: var(--s2);
+}
+.pc-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.pc-items { display:flex; flex-direction:column; gap:8px; }
+.pc-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.pc-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink:0;
+  margin-top: 6px;
+}
+
+.tone-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:28px; }
+.tone {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing:1.5px;
+  padding: 4px 10px;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+}
+
+/* ── BODY ── */
+.body { display:grid; grid-template-columns:220px 1fr; }
+
+/* ── SIDEBAR ── */
+aside {
+  background: var(--s1);
+  padding: 44px 26px;
+  border-right: 1px solid var(--border);
+}
+.ab { margin-bottom: 38px; }
+.al {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--lime);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display:flex; align-items:center; gap:8px;
+}
+.al::after { content:''; flex:1; height:1px; background:var(--border); }
+
+.si { display:flex; gap:9px; align-items:flex-start; margin-bottom:10px; }
+.sd { width:5px;height:5px;border-radius:50%;background:var(--lime);flex-shrink:0;margin-top:7px; }
+.st { font-size:12.5px; color:var(--muted); line-height:1.5; }
+
+.ci { margin-bottom:11px; padding-left:11px; border-left:2px solid var(--border2); }
+.cn { font-size:12px; font-weight:500; color:var(--mid); line-height:1.4; }
+.cd { font-size:10.5px; color:var(--muted); margin-top:2px; line-height:1.4; }
+
+.edu-uni { font-family:'Unbounded',sans-serif; font-size:11px; font-weight:700; color:var(--white); margin-bottom:4px; }
+.edu-deg { font-size:12px; color:var(--lime); line-height:1.5; }
+.edu-det { font-size:11px; color:var(--muted); margin-top:3px; }
+
+.ach {
+  font-size:12px; color:var(--muted); margin-bottom:9px;
+  padding-left:14px; position:relative; line-height:1.5;
+}
+.ach::before { content:'→'; position:absolute; left:0; color:var(--hot); font-size:11px; }
+
+.bq {
+  background: var(--s2);
+  border-left: 3px solid var(--gold);
+  padding: 14px;
+  margin-top: 24px;
+}
+.bq-text { font-size:11.5px; color:var(--muted); font-style:italic; line-height:1.6; }
+.bq-attr { font-family:'Space Mono',monospace; font-size:9px; color:var(--dim); margin-top:8px; }
+
+/* ── MAIN ── */
+main { padding: 52px 52px 72px; }
+
+.sec { margin-bottom:56px; }
+
+.sh {
+  display:flex; align-items:center; gap:14px;
+  margin-bottom:28px; padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+}
+.sn { font-family:'Space Mono',monospace; font-size:9px; color:var(--lime); letter-spacing:2px; font-weight:700; }
+.st2 { font-family:'Unbounded',sans-serif; font-size:13px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; }
+.stag { font-family:'Space Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:1px; margin-left:auto; font-style:italic; }
+
+/* ══════════════════════════════════════
+   WORK CARDS — Section 01
+══════════════════════════════════════ */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.work-card {
+  background: var(--s2);
+  border: 1px solid var(--border);
+  padding: 20px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+  transition: border-color .2s;
+}
+.work-card:hover { border-color: #3a3a3a; }
+.work-card.highlight { border-color: var(--lime); }
+.work-card.highlight::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--lime);
+}
+
+/* FORMAT label */
+.wc-format {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--lime);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* TITLE */
+.wc-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.35;
+  margin-bottom: 12px;
+}
+
+/* BRIEF — what the assignment asked */
+.wc-brief-wrap {
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  border-left: 2px solid var(--dim);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.wc-brief-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--dim);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.wc-brief {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* DIVIDER */
+.wc-divider {
+  height: 1px;
+  background: var(--border2);
+  margin: 12px 0;
+  position: relative;
+}
+.wc-divider::after {
+  content: 'THE WORK';
+  position: absolute;
+  left: 0;
+  top: -5px;
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--lime);
+  background: var(--s2);
+  padding-right: 8px;
+}
+
+/* QUOTE — actual output */
+.wc-quote {
+  font-size: 12.5px;
+  color: var(--mid);
+  line-height: 1.7;
+  font-style: italic;
+  border-left: 2px solid var(--lime);
+  padding-left: 12px;
+  margin-bottom: 10px;
+}
+
+/* NOTE */
+.wc-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+
+/* TAG */
+.wc-tag {
+  display: inline-block;
+  font-family: 'Space Mono', monospace;
+  font-size: 8.5px;
+  padding: 3px 9px;
+  border: 1px solid var(--border2);
+  color: var(--dim);
+  letter-spacing: .5px;
+  margin-top: auto;
+}
+
+/* ── EXPERIENCE ── */
+.role { margin-bottom:40px; padding-bottom:40px; border-bottom:1px dashed var(--border); }
+.role:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+
+.rt { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px; margin-bottom:4px; }
+.rtitle { font-family:'Unbounded',sans-serif; font-size:12px; font-weight:700; color:var(--white); }
+.rdates { font-family:'Space Mono',monospace; font-size:10px; color:var(--muted); font-style:italic; }
+.rorg { font-family:'Space Mono',monospace; font-size:10px; color:var(--hot); letter-spacing:1px; text-transform:uppercase; margin-bottom:16px; }
+
+.blist { list-style:none; }
+.blist li { font-size:13.5px; color:var(--muted); line-height:1.8; padding-left:18px; position:relative; margin-bottom:7px; }
+.blist li::before { content:'—'; position:absolute; left:0; color:var(--lime); font-size:11px; }
+.blist li strong { color:var(--white); font-weight:500; }
+
+/* ── BRAND PROJECTS ── */
+.proj-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+.pc2 {
+  background:var(--s2); border:1px solid var(--border);
+  padding:22px 20px; transition:border-color .2s;
+}
+.pc2:hover { border-color:var(--border2); }
+.pc2-tag { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:2px; color:var(--hot); text-transform:uppercase; margin-bottom:10px; }
+.pc2-name { font-size:14px; font-weight:600; color:var(--white); margin-bottom:8px; line-height:1.35; }
+.pc2-desc { font-size:12.5px; color:var(--muted); line-height:1.7; }
+.pc2-pull { font-size:12px; font-style:italic; color:var(--muted); margin-top:10px; border-left:2px solid var(--hot); padding-left:10px; line-height:1.6; }
+
+/* ── AUDIENCE ── */
+.aud-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.aud-card { background:var(--s2); border:1px solid var(--border); padding:22px 20px; }
+.aud-label { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:2px; color:var(--cyan); text-transform:uppercase; margin-bottom:12px; }
+.aud-title { font-size:13.5px; font-weight:600; color:var(--white); margin-bottom:8px; }
+.aud-body { font-size:12.5px; color:var(--muted); line-height:1.7; }
+
+.boys-callout {
+  background:var(--s2); border:1px solid var(--border);
+  border-left:3px solid var(--hot);
+  padding:20px 22px; margin-top:14px;
+  display:flex; gap:16px; align-items:flex-start;
+}
+.bc-icon { font-size:22px; line-height:1; flex-shrink:0; }
+.bc-text { font-size:13px; color:var(--muted); line-height:1.75; }
+.bc-text strong { color:var(--white); font-weight:500; }
+
+/* ── RESPONSIVE ── */
+@media (max-width:900px) {
+  .hero { grid-template-columns:1fr; }
+  .hero-left { border-right:none; border-bottom:1px solid var(--border); padding:48px 24px 40px; }
+  .hero-right { padding:40px 24px; }
+  .body { grid-template-columns:1fr; }
+  aside { border-right:none; border-bottom:1px solid var(--border); }
+  main { padding:40px 24px 60px; }
+  .proj-grid, .aud-grid { grid-template-columns:1fr; }
+  .work-grid { grid-template-columns: 1fr; }
+}
+
+/* scroll reveal */
+.reveal { opacity:0; transform:translateY(18px); transition:opacity .5s ease, transform .5s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker">
+  <span class="t-track">
+    &nbsp;&nbsp;CONTENT WRITER INTERN &nbsp;·&nbsp; WLDD · SCOOPWHOOP · ADPARODY &nbsp;·&nbsp; MEME · NEWS · OTT · MARKETING &nbsp;·&nbsp; "THE HORRORS PERSIST, BUT SO DO I" &nbsp;·&nbsp; INTERNET-NATIVE COPY &nbsp;·&nbsp; HOOKS · CAPTIONS · SCRIPTS · CAMPAIGNS &nbsp;·&nbsp; CONTENT WRITER INTERN &nbsp;·&nbsp; WLDD · SCOOPWHOOP · ADPARODY &nbsp;·&nbsp; MEME · NEWS · OTT · MARKETING &nbsp;·&nbsp; "THE HORRORS PERSIST, BUT SO DO I" &nbsp;·&nbsp; INTERNET-NATIVE COPY &nbsp;·&nbsp; HOOKS · CAPTIONS · SCRIPTS · CAMPAIGNS &nbsp;·&nbsp;
+  </span>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-left">
+    <div class="role-badge">Content Writer Intern <span>·</span> WLDD Pvt Ltd</div>
+    <h1>DIYA<br><em>TANTIA</em></h1>
+    <p class="hero-desc">
+      Writes <strong>meme captions, reel scripts, brand copy, social campaigns, and short stories</strong> — and switches between them without losing the plot. Psychology background means understanding <strong>why people engage</strong> before working out what to write.
+    </p>
+    <p class="fleabag-aside">also: she's aware this is a resume. she's doing her best.</p>
+    <div class="contacts">
+      <span class="ctag">diyatantia@gmail.com</span>
+      <span class="ctag">+91 6382649880</span>
+      <span class="ctag">linkedin.com/in/diyatantia</span>
+      <span class="ctag">Coimbatore</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div>
+      <div class="hr-label">In short</div>
+      <p class="who-text">
+        Undergraduate student from FLAME University studying <strong>why people do what they do</strong> — and applying it to copy, campaigns, and content. Has written memes, reel scripts, anti-trolling campaigns, brand names, short stories, influencer scripts, and creative appreciations for some of the best ads ever made. Does not write boring things.
+      </p>
+      <div class="popculture">
+        <div class="pc-label">Watches / consumes for inspiration</div>
+        <div class="pc-items">
+          <div class="pc-item"><div class="pc-dot"></div>Rick & Morty — the best ideas always sound unhinged first.</div>
+          <div class="pc-item"><div class="pc-dot"></div>Bojack Horseman — I'm a psychology major, of course I love Bojack Horseman.</div>
+          <div class="pc-item"><div class="pc-dot"></div>Fleabag — fourth-wall breaks, satire, timing. proof that personality (or sometimes the hot priest) IS the content.</div>
+          <div class="pc-item"><div class="pc-dot"></div>The Boys — who doesn't love America's truest hero, The Homelander?</div>
+        </div>
+      </div>
+    </div>
+    <div class="tone-row">
+      <span class="tone">WITTY</span>
+      <span class="tone">SAVAGE</span>
+      <span class="tone">EMOTIONAL</span>
+      <span class="tone">SATIRICAL</span>
+      <span class="tone">INTERNET-NATIVE</span>
+      <span class="tone">BRAND-LED</span>
+    </div>
+  </div>
+</header>
+
+<!-- BODY -->
+<div class="body">
+<aside>
+  <div class="ab">
+    <div class="al">What I write</div>
+    <div class="si"><div class="sd"></div><span class="st">Meme captions & formats</span></div>
+    <div class="si"><div class="sd"></div><span class="st">Hooks & scroll-stopping copy</span></div>
+    <div class="si"><div class="sd"></div><span class="st">Reel & video scripts</span></div>
+    <div class="si"><div class="sd"></div><span class="st">Influencer scripts</span></div>
+    <div class="si"><div class="sd"></div><span class="st">Social campaigns</span></div>
+    <div class="si"><div class="sd"></div><span class="st">Brand naming & taglines</span></div>
+    <div class="si"><div class="sd"></div><span class="st">Short stories & fiction</span></div>
+    <div class="si"><div class="sd"></div><span class="st">Documentary scripts</span></div>
+    <div class="si"><div class="sd"></div><span class="st">AI-directed content & prompts</span></div>
+    <div class="si"><div class="sd"></div><span class="st">Platform-native campaign ideas</span></div>
+  </div>
+
+  <div class="ab">
+    <div class="al">Courses</div>
+    <div class="ci"><div class="cn">Creative Advertising</div><div class="cd">Ad deconstruction, virality, meme briefs, AI campaigns</div></div>
+    <div class="ci"><div class="cn">Media Psychology</div><div class="cd">Why content triggers specific responses at scale</div></div>
+    <div class="ci"><div class="cn">Consumer & Audience Behaviour</div><div class="cd">Save vs share vs scroll — the psychology of each</div></div>
+    <div class="ci"><div class="cn">Advertising Strategy</div><div class="cd">Brief to execution, consumer insight mining</div></div>
+    <div class="ci"><div class="cn">Brand & Product Management</div><div class="cd">Brand building, luxury positioning, identity</div></div>
+    <div class="ci"><div class="cn">Audience & Consumer Culture</div><div class="cd">Cultural insight, timing, what drives online behaviour</div></div>
+    <div class="ci"><div class="cn">Creative Writing</div><div class="cd">Fiction, poetry, scripts, experimental forms</div></div>
+  </div>
+
+  <div class="ab">
+    <div class="al">Education</div>
+    <div class="edu-uni">FLAME University</div>
+    <div class="edu-deg">B.A. Psychology<br>Minor: Advertising & Branding</div>
+    <div class="edu-det">2023 – 2026 · CGPA 7.41<br><span style="font-style:italic;color:var(--dim)">last sem results pending — it's going up.</span></div>
+  </div>
+
+  <div class="ab">
+    <div class="al">Achievements</div>
+    <div class="ach">Communication Skills Level 6 — Trinity College London</div>
+    <div class="ach">High Commendation — SIMUN 2018</div>
+    <div class="ach">1st Place — AATMA Event, Tattva Psychology Fest</div>
+  </div>
+
+  <div class="bq">
+    <div class="bq-text">"It gets easier. Every day it gets a little easier. But you gotta do it every day."</div>
+    <div class="bq-attr">— Bojack Horseman (on writing consistently, basically)</div>
+  </div>
+</aside>
+
+<main>
+
+  <!-- 01: WORK I'VE ACTUALLY MADE -->
+  <div class="sec reveal">
+    <div class="sh">
+      <span class="sn">01</span>
+      <span class="st2">Work I've Actually Made</span>
+      <span class="stag">creative advertising coursework · real briefs · graded</span>
+    </div>
+
+    <div class="work-grid">
+
+      <div class="work-card highlight reveal">
+        <div class="wc-format">Short Story · 500 words · 5 Prompts</div>
+        <div class="wc-title">Spotlight — Razor Raghav's accidental comeback</div>
+        <div class="wc-brief-wrap">
+          <div class="wc-brief-label">The Brief</div>
+          <div class="wc-brief">Write a coherent short story weaving in five completely unrelated prompts: Vicks Inhaler, Dalmatian, Harmonium, Amazon Echo, Retired Rockstar. Judged on originality, message clarity, and crafting.</div>
+        </div>
+        <div class="wc-divider"></div>
+        <div class="wc-quote">"Retirement hadn't been a decision. It had simply shown up quietly and refused to leave. People forgot him even more quietly. Raghav did not."</div>
+        <div class="wc-note">The dog accidentally starts a livestream mid-song. The internet finds him. He doesn't even notice. Five prompts, one story — Alexa set off the stream, Disco the Dalmatian bullied him back to life, and the harmonium brought him home.</div>
+        <span class="wc-tag">ORIGINALITY · CRAFTING · MESSAGE CLARITY</span>
+      </div>
+
+      <div class="work-card reveal">
+        <div class="wc-format">Social Campaign · X Platform · 5 Tweets</div>
+        <div class="wc-title">Positive Catcalls — anti-trolling campaign</div>
+        <div class="wc-brief-wrap">
+          <div class="wc-brief-label">The Brief</div>
+          <div class="wc-brief">Write a campaign in under 5 tweets urging people to stop trolling on X. Must work natively on the platform — no external links, no preaching.</div>
+        </div>
+        <div class="wc-divider"></div>
+        <div class="wc-quote">"DAMNNNN — YOU DISAGREED WITHOUT BEING A JERK! Look at debate done RIGHT. #PositiveCatcalls"</div>
+        <div class="wc-note">Instead of scolding trolls, the campaign rewards kindness with absurd, meme-able volume. Core thought: don't argue louder than trolls — applaud louder. Starve them by making decency the trend.</div>
+        <span class="wc-tag">PLATFORM-NATIVE · VIRAL MECHANIC · BEHAVIOUR CHANGE</span>
+      </div>
+
+      <div class="work-card reveal">
+        <div class="wc-format">Print Ad · Bald Man · Comb</div>
+        <div class="wc-title">"Comb. More than meets the hair."</div>
+        <div class="wc-brief-wrap">
+          <div class="wc-brief-label">The Brief</div>
+          <div class="wc-brief">Write a full print ad — headline, body copy, visual direction, and tagline — to sell a comb to a bald man. One of advertising's oldest creative challenges.</div>
+        </div>
+        <div class="wc-divider"></div>
+        <div class="wc-quote">"A comb isn't just for hair. It's for memory. For habit. For the man you used to be and still are."</div>
+        <div class="wc-note">Reframed entirely — nostalgia over humour. Visual: a bald man straightening an old photo of himself, wooden comb in hand. Not selling a product. Selling continuity.</div>
+        <span class="wc-tag">HEADLINE · BODY COPY · TAGLINE · VISUAL DIRECTION</span>
+      </div>
+
+      <div class="work-card reveal">
+        <div class="wc-format">Brand Naming · 6 Options · Boomerang</div>
+        <div class="wc-title">From ToxicEx to Orbit</div>
+        <div class="wc-brief-wrap">
+          <div class="wc-brief-label">The Brief</div>
+          <div class="wc-brief">Write 6 quirky brand name options for a boomerang brand (the Australian weapon — not the app). Each name must include the thinking behind it.</div>
+        </div>
+        <div class="wc-divider"></div>
+        <div class="wc-quote">"ToxicEx — that ex who always comes back no matter what. Meme-ready."</div>
+        <div class="wc-note">Six names spanning distinct audiences: RTS (Return To Sender), BRB (Boomerang Right Back), ComeBacka, Orbit (premium), Bloopa (kids), ToxicEx (Gen Z/viral). Each with tone and demographic rationale.</div>
+        <span class="wc-tag">NAMING · POSITIONING · AUDIENCE THINKING</span>
+      </div>
+
+      <div class="work-card reveal">
+        <div class="wc-format">Reel Script · 20 Seconds · Friends</div>
+        <div class="wc-title">Joey's Pizza — "The only thing worth sharing."</div>
+        <div class="wc-brief-wrap">
+          <div class="wc-brief-label">The Brief</div>
+          <div class="wc-brief">Write a 20-second humour-led reel skit for a real brand. Must be entertaining first, brand ad second. Free to cast anyone.</div>
+        </div>
+        <div class="wc-divider"></div>
+        <div class="wc-quote">"Joey. Doesn't. Share. Food." [cheese pull. music slows.] "…Okay fine. ONE bite."</div>
+        <div class="wc-note">Friends reunion cast for nostalgia-driven virality. The punchline is character subversion — Joey sharing food is the joke. Suggested Thanksgiving activation for maximum cultural timing.</div>
+        <span class="wc-tag">REEL SCRIPT · POP CULTURE LEVERAGE · HUMOUR</span>
+      </div>
+
+      <div class="work-card reveal">
+        <div class="wc-format">Influencer Script · 30 Seconds · Deodorant</div>
+        <div class="wc-title">The ad that knows it's an ad.</div>
+        <div class="wc-brief-wrap">
+          <div class="wc-brief-label">The Brief</div>
+          <div class="wc-brief">Write a 30-second first-person influencer promo script for a deodorant. Must be entertaining — not just a product read. Imagine 1M+ followers watching.</div>
+        </div>
+        <div class="wc-divider"></div>
+        <div class="wc-quote">"Hey guys. No, not skincare, not coffee. This is… a deodorant ad. Stay with me."</div>
+        <div class="wc-note">Self-aware, fourth-wall-breaking format. References "that horse ad," cuts off mid-name-drop with "Copyright!" from off-screen. Funny before it's a product. Native before it's an ad.</div>
+        <span class="wc-tag">VOICE · SELF-AWARE COPY · ENTERTAINMENT-FIRST</span>
+      </div>
+
+      <div class="work-card reveal">
+        <div class="wc-format">Platform Campaign · BeReal · Colgate</div>
+        <div class="wc-title">BeBright. BeReal. — selling toothpaste where ads can't go.</div>
+        <div class="wc-brief-wrap">
+          <div class="wc-brief-label">The Brief</div>
+          <div class="wc-brief">Think of an innovative way to use one social media platform to sell Colgate toothpaste. Platform choice, mechanic, and execution all count.</div>
+        </div>
+        <div class="wc-divider"></div>
+        <div class="wc-quote">"Not a filter. Just Colgate."</div>
+        <div class="wc-note">Used BeReal's unpolished format as a confidence statement. Front cam: real smile. Back cam: morning chaos. Extended into a cause mechanic — user posts unlock dental care for senior homes. "Your BeReal helped create this smile."</div>
+        <span class="wc-tag">PLATFORM-NATIVE · CAUSE MECHANIC · ORGANIC INTEGRATION</span>
+      </div>
+
+      <div class="work-card reveal">
+        <div class="wc-format">Self-sell Memes · 3 Pieces</div>
+        <div class="wc-title">"the horrors persist, but so do I."</div>
+        <div class="wc-brief-wrap">
+          <div class="wc-brief-label">The Brief</div>
+          <div class="wc-brief">Create 3 memes to sell yourself to a prospective employer. The resume covers skills — the memes should cover personality and ambition.</div>
+        </div>
+        <div class="wc-divider"></div>
+        <div class="wc-quote">"What do you do for a living?" / "I do my best." / "just a girlboss building her empire."</div>
+        <div class="wc-note">Three hamster memes. Funny, honest, personality-forward. Not pretending to know everything. Openly aiming to be a personality hire — and being upfront about it. The self-awareness is the point.</div>
+        <span class="wc-tag">SELF-AWARE · MEME FORMAT · PERSONALITY OVER PERFORMANCE</span>
+      </div>
+
+      <div class="work-card reveal">
+        <div class="wc-format">Ad Deconstruction · Chipotle</div>
+        <div class="wc-title">"Back to the Start" — what makes this ad work</div>
+        <div class="wc-brief-wrap">
+          <div class="wc-brief-label">The Brief</div>
+          <div class="wc-brief">Watch Chipotle's 'Back to the Start' ad film. Reconstruct the brief, explain the creative idea, and identify 3 standout execution elements. Max 5 lines each.</div>
+        </div>
+        <div class="wc-divider"></div>
+        <div class="wc-quote">"Push marketing: by avoiding overbearing branding, Chipotle creates an intrinsic need for consumers to seek out the brand instead."</div>
+        <div class="wc-note">Unpacked why Willie Nelson specifically works (country music + Midwest meat culture), why stop-motion mirrors the care of family farming, and why The Scientist lands emotionally. Brief, idea, execution — all three.</div>
+        <span class="wc-tag">AD ANALYSIS · BRIEF DECONSTRUCTION · CULTURAL CONTEXT</span>
+      </div>
+
+      <div class="work-card reveal">
+        <div class="wc-format">Creative Appreciation · PlayStation</div>
+        <div class="wc-title">Mountain — pitch this to your boss before it's made</div>
+        <div class="wc-brief-wrap">
+          <div class="wc-brief-label">The Brief</div>
+          <div class="wc-brief">Pick one of three iconic ads (Xbox, PlayStation, or Dumb Ways to Die). Write a creative appreciation as if pitching the idea to your boss before it's made. Max 500 words.</div>
+        </div>
+        <div class="wc-divider"></div>
+        <div class="wc-quote">"The mountain becomes a living leaderboard. Are you not entertained?"</div>
+        <div class="wc-note">Argued the ad externalises the emotional truth of gaming — not the product, the feeling. Covered VFX, gospel soundtrack, crowd metaphor, and why it works even if you've never held a controller.</div>
+        <span class="wc-tag">CREATIVE PITCH · STORYTELLING ANALYSIS · EXECUTION</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 02: EXPERIENCE -->
+  <div class="sec reveal">
+    <div class="sh">
+      <span class="sn">02</span>
+      <span class="st2">Experience</span>
+    </div>
+
+    <div class="role reveal">
+      <div class="rt"><div class="rtitle">Campaigns Fellow</div><div class="rdates">2020 – 2022</div></div>
+      <div class="rorg">Make a Difference — Coimbatore</div>
+      <ul class="blist">
+        <li>Wrote <strong>high-impact outreach copy</strong> — captions, hooks, and campaign messaging designed to move people, not just inform them</li>
+        <li>Content contributed to fundraising that generated <strong>₹25,000+</strong> — the right story, framed for the right audience, creates action</li>
+        <li>Grew audience engagement by <strong>10%</strong> by rethinking tone: less announcement, more conversation</li>
+        <li>Maintained <strong>consistent page voice</strong> across platforms — strategy, copy, and execution end-to-end</li>
+      </ul>
+    </div>
+
+    <div class="role reveal">
+      <div class="rt"><div class="rtitle">Researcher & Documentary Scriptwriter</div><div class="rdates">2024 – 2025</div></div>
+      <div class="rorg">Discover India Programme — FLAME University</div>
+      <ul class="blist">
+        <li>Co-wrote and led the script for a short documentary on Andal's cultural legacy — <strong>dense research made watchable</strong></li>
+        <li>Led thematic positioning, tone, and narrative arc from first draft to final cut</li>
+        <li>Translated academic insight into accessible public-facing storytelling — same skill as making a brief feel human</li>
+      </ul>
+    </div>
+
+    <div class="role reveal">
+      <div class="rt"><div class="rtitle">Director</div><div class="rdates">2024 – 2025</div></div>
+      <div class="rorg">FLAME Fashion Club</div>
+      <ul class="blist">
+        <li>Wrote all public-facing communication — event promotions, social captions, and campaign copy</li>
+        <li>Increased participation by <strong>30%</strong> through sharper hooks and audience-first messaging</li>
+        <li>Maintained brand tone consistently across every touchpoint through the full event cycle</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 03: BRAND PROJECTS -->
+  <div class="sec reveal">
+    <div class="sh">
+      <span class="sn">03</span>
+      <span class="st2">Brand & Campaign Projects</span>
+    </div>
+    <div class="proj-grid">
+      <div class="pc2 reveal">
+        <div class="pc2-tag">Advertising Strategy · Tanishq</div>
+        <div class="pc2-name">Consumer insight brief for a luxury jewellery brand</div>
+        <div class="pc2-desc">Moved from raw audience data to brand narrative — what the audience actually feels, and how Tanishq should speak to that. Full brief execution.</div>
+      </div>
+      <div class="pc2 reveal">
+        <div class="pc2-tag">Brand & Product Management · Luxury</div>
+        <div class="pc2-name">Built a luxury restaurant brand from zero</div>
+        <div class="pc2-desc">Named it, wrote the concept, built the positioning and story, and delivered a full brand deck — concept to execution.</div>
+      </div>
+      <div class="pc2 reveal">
+        <div class="pc2-tag">Creative Advertising · AI Campaign</div>
+        <div class="pc2-name">Multi-format AI campaign — static ads, video, jingle</div>
+        <div class="pc2-desc">Developed campaign thought, created 3 static extensions, a 10-sec video ad, a poster, and a jingle script — directed entirely through AI with written prompts.</div>
+        <div class="pc2-pull">Judged on: understanding of tools, prompt quality, campaign sense.</div>
+      </div>
+      <div class="pc2 reveal">
+        <div class="pc2-tag">Creative Writing Course · Multi-format</div>
+        <div class="pc2-name">Poetry, fiction, scripts, experimental — all of them</div>
+        <div class="pc2-desc">Formal graded course across every writing format. Not one style, all of them. The ability to write across formats is the point — and this is where it was built.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04: WHAT I KNOW ABOUT AUDIENCES -->
+  <div class="sec reveal">
+    <div class="sh">
+      <span class="sn">04</span>
+      <span class="st2">What I Know About Audiences</span>
+      <span class="stag">the psychology bit. it matters more than it sounds.</span>
+    </div>
+    <div class="aud-grid">
+      <div class="aud-card reveal">
+        <div class="aud-label">Media Psychology</div>
+        <div class="aud-title">Why specific formats trigger specific responses</div>
+        <div class="aud-body">Not just that short-form works — but why a 7-second hook lands differently than a 15-second one, and what happens neurologically when a meme format is familiar vs. subverted.</div>
+      </div>
+      <div class="aud-card reveal">
+        <div class="aud-label">Consumer & Audience Behaviour</div>
+        <div class="aud-title">Save vs share vs comment — the difference matters</div>
+        <div class="aud-body">Each engagement type signals something different. Writing copy that drives saves is a different skill than writing copy that drives shares. Understanding both changes what you write.</div>
+      </div>
+      <div class="aud-card reveal">
+        <div class="aud-label">Social Psychology — Persuasion & Influence</div>
+        <div class="aud-title">How framing changes what people hear</div>
+        <div class="aud-body">The Positive Catcalls campaign works because it uses positive social proof instead of negative reinforcement. That's not instinct — that's persuasion psychology applied to content.</div>
+      </div>
+      <div class="aud-card reveal">
+        <div class="aud-label">Audience & Consumer Culture</div>
+        <div class="aud-title">Why timing is a content decision, not a scheduling one</div>
+        <div class="aud-body">Cultural moments have a window. Knowing when a trend peaks, when it's cringe, and when it's gone is the difference between content that lands and content that misses by a day.</div>
+      </div>
+    </div>
+    <div class="boys-callout reveal">
+      <div class="bc-icon">⚡</div>
+      <div class="bc-text">
+        Comfortable with <strong>fast turnarounds and real-time content cycles</strong>. Trending moments don't wait. Neither does the copy.
+        <br><br>
+        Not here to write minutes or serve clients. Here to <strong>make things that work online</strong>.
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 45);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+reveals.forEach(r => obs.observe(r));
+</script>
+
+</body>
+</html>
